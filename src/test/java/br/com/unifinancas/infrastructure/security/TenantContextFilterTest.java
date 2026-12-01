@@ -41,6 +41,23 @@ class TenantContextFilterTest {
     }
 
     @Test
+    void naoFiltraDocumentacaoDaApi() {
+        for (String uri : new String[] {
+                "/v3/api-docs", "/v3/api-docs/swagger-config", "/swagger-ui.html", "/swagger-ui/index.html"}) {
+            MockHttpServletRequest request = new MockHttpServletRequest("GET", uri);
+
+            assertThat(filter.shouldNotFilter(request)).as(uri).isTrue();
+        }
+    }
+
+    @Test
+    void exigeAmbienteAtivoAceitaCaminhoComVariavelComoOsDaDocumentacao() {
+        assertThat(TenantContextFilter.exigeAmbienteAtivo("POST", "/v1/ambientes/{id}/convites/aceitar")).isFalse();
+        assertThat(TenantContextFilter.exigeAmbienteAtivo("PUT", "/v1/ambientes/{id}")).isTrue();
+        assertThat(TenantContextFilter.exigeAmbienteAtivo("GET", "/v1/lancamentos")).isTrue();
+    }
+
+    @Test
     void filtraRotasProtegidas() {
         MockHttpServletRequest request = new MockHttpServletRequest("GET", "/v1/lancamentos");
 

@@ -17,7 +17,8 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 /**
- * Toda rota exceto {@code /v1/auth/*} exige autenticacao (SAD Sec7.1). API
+ * Toda rota exceto {@code /v1/auth/*} e a documentacao da API (Swagger)
+ * exige autenticacao (SAD Sec7.1). API
  * stateless (Sec7.4/Sec16.5): sem sessao HTTP, sem CSRF (sem cookies).
  * {@link TenantContextFilter} e inserido logo depois do
  * {@code ExceptionTranslationFilter} para que as excecoes que ele lanca
@@ -48,7 +49,7 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/v1/auth/**").permitAll()
+                        .requestMatchers(TenantContextFilter.ROTAS_PUBLICAS).permitAll()
                         .anyRequest().authenticated())
                 .exceptionHandling(eh -> eh
                         .authenticationEntryPoint(authenticationEntryPoint)

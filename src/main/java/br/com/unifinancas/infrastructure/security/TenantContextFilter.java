@@ -43,14 +43,21 @@ import org.springframework.web.filter.OncePerRequestFilter;
  * Financeiros do usuario, nao um so ja selecionado. E {@code PATCH
  * /v1/usuarios/me/senha} (T1.1.10): a senha pertence a identidade global do
  * Usuario, nao a um Ambiente Financeiro.
+ *
+ * <p>A documentacao da API ({@code /v3/api-docs}, {@code /swagger-ui}) tambem
+ * fica fora do filtro: e publica e nao carrega dado de nenhum Ambiente.
  */
 public class TenantContextFilter extends OncePerRequestFilter {
 
     public static final String REQUEST_ATTRIBUTE_TENANT_CONTEXT = "tenantContext";
+    public static final String HEADER_AMBIENTE = "X-Ambiente-Financeiro-Id";
+
+    /** Rotas publicas, sem token: autenticacao e documentacao da API (Swagger). */
+    public static final String[] ROTAS_PUBLICAS = {
+            "/v1/auth/**", "/v3/api-docs", "/v3/api-docs/**", "/swagger-ui.html", "/swagger-ui/**"};
 
     private static final String HEADER_AUTORIZACAO = "Authorization";
     private static final String PREFIXO_BEARER = "Bearer ";
-    private static final String HEADER_AMBIENTE = "X-Ambiente-Financeiro-Id";
     private static final String ROTA_AMBIENTES = "/v1/ambientes";
     private static final Pattern ROTA_ACEITAR_CONVITE = Pattern.compile("^/v1/ambientes/[^/]+/convites/aceitar$");
     private static final String ROTA_DISPOSITIVOS = "/v1/dispositivos";
@@ -69,7 +76,13 @@ public class TenantContextFilter extends OncePerRequestFilter {
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
-        return request.getRequestURI().startsWith("/v1/auth/");
+        return ehRotaPublica(request.getRequestURI());
+    }
+
+    /** Mesmas rotas de {@link #ROTAS_PUBLICAS}, para quem so tem o caminho (filtro e documentacao da API). */
+    public static boolean ehRotaPublica(String uri) {
+        return uri.startsWith("/v1/auth/") || uri.equals("/v3/api-docs") || uri.startsWith("/v3/api-docs/")
+                || uri.equals("/swagger-ui.html") || uri.startsWith("/swagger-ui/");
     }
 
     @Override
@@ -79,7 +92,7 @@ public class TenantContextFilter extends OncePerRequestFilter {
         SecurityContextHolder.getContext()
                 .setAuthentication(new UsernamePasswordAuthenticationToken(usuarioId, null, List.of()));
 
-        if (!exigeAmbienteAtivo(request)) {
+        if (!exigeAmbienteAtivo(request.getMethod(), request.getRequestURI())) {
             filterChain.doFilter(request, response);
             return;
         }
@@ -91,10 +104,13 @@ public class TenantContextFilter extends OncePerRequestFilter {
         filterChain.doFilter(request, response);
     }
 
-    private boolean exigeAmbienteAtivo(HttpServletRequest request) {
-        String uri = request.getRequestURI();
-        String metodo = request.getMethod();
-
+    /**
+     * Se a rota exige o header {@link #HEADER_AMBIENTE} (ver excecoes no
+     * Javadoc da classe). Publico e estatico porque a documentacao da API
+     * aplica a mesma regra sobre os caminhos dos controllers - um
+     * {@code {id}} no caminho casa com o mesmo padrao de um id real.
+     */
+    public static boolean exigeAmbienteAtivo(String metodo, String uri) {
         if (ROTA_AMBIENTES.equals(uri)) {
             return !("GET".equalsIgnoreCase(metodo) || "POST".equalsIgnoreCase(metodo));
         }

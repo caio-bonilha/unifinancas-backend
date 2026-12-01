@@ -25,6 +25,17 @@ spring:
           starttls:
             enable: true
 
+# Documentacao da API (springdoc): especificacao em /v3/api-docs e Swagger UI
+# em /swagger-ui.html, publicas (sem token). SWAGGER_HABILITADO=false desliga as duas.
+springdoc:
+  api-docs:
+    enabled: ${SWAGGER_HABILITADO:true}
+  swagger-ui:
+    enabled: ${SWAGGER_HABILITADO:true}
+    path: /swagger-ui.html
+    operations-sorter: alpha
+    tags-sorter: alpha
+
 unifinancas:
   app:
     # Base do frontend web, usada para montar o link de redefinicao de senha
