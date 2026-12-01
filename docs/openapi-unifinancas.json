@@ -1,0 +1,5905 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "UniFinanças API",
+    "description": "API REST do UniFinanças, gestão financeira pessoal e multiambiente. Fora de /v1/auth, as rotas exigem um access token JWT. A maior parte também exige o header X-Ambiente-Financeiro-Id, validado contra um vínculo ATIVO do usuário com aquele Ambiente Financeiro.",
+    "version": "v1"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "Ambiente local"
+    }
+  ],
+  "paths": {
+    "/v1/movimentacoes/{id}": {
+      "put": {
+        "tags": [
+          "movimentacao-controller"
+        ],
+        "operationId": "editar",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EditarMovimentacaoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/MovimentacaoResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "movimentacao-controller"
+        ],
+        "operationId": "excluir",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/ambientes/{id}": {
+      "put": {
+        "tags": [
+          "ambiente-controller"
+        ],
+        "operationId": "editar_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EditarAmbienteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AmbienteResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "ambiente-controller"
+        ],
+        "operationId": "excluir_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/vendas": {
+      "get": {
+        "tags": [
+          "venda-controller"
+        ],
+        "operationId": "listar",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VendaResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "venda-controller"
+        ],
+        "operationId": "criar",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriarVendaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/VendaResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/orcamentos-metas": {
+      "get": {
+        "tags": [
+          "orcamento-meta-controller"
+        ],
+        "operationId": "listar_1",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OrcamentoMetaResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "orcamento-meta-controller"
+        ],
+        "operationId": "criar_1",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriarOrcamentoMetaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrcamentoMetaResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/movimentacoes": {
+      "post": {
+        "tags": [
+          "movimentacao-controller"
+        ],
+        "operationId": "criar_2",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriarMovimentacaoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/MovimentacaoResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/movimentacoes/transferencias": {
+      "post": {
+        "tags": [
+          "movimentacao-controller"
+        ],
+        "operationId": "criarTransferencia",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriarTransferenciaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransferenciaResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/lancamentos": {
+      "get": {
+        "tags": [
+          "lancamento-controller"
+        ],
+        "operationId": "listar_3",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "name": "tipo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "RECEITA",
+                  "DESPESA"
+                ]
+              }
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "PENDENTE",
+                  "PAGO",
+                  "RECEBIDO",
+                  "CANCELADO",
+                  "ATRASADO"
+                ]
+              }
+            }
+          },
+          {
+            "name": "dataVencimentoDe",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "dataVencimentoAte",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginaLancamentosResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "lancamento-controller"
+        ],
+        "operationId": "criar_3",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriarLancamentoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LancamentoResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/lancamentos/{id}/silenciar-notificacao-vencimento": {
+      "post": {
+        "tags": [
+          "lancamento-controller"
+        ],
+        "operationId": "silenciarNotificacaoVencimento",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/lancamentos-recorrentes": {
+      "get": {
+        "tags": [
+          "lancamento-recorrente-controller"
+        ],
+        "operationId": "listar_4",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LancamentoRecorrenteResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "lancamento-recorrente-controller"
+        ],
+        "operationId": "criar_4",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriarLancamentoRecorrenteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LancamentoRecorrenteResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/importacoes": {
+      "post": {
+        "tags": [
+          "importacao-controller"
+        ],
+        "operationId": "confirmar",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmarImportacaoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LancamentoResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/importacoes/tabela": {
+      "post": {
+        "tags": [
+          "importacao-controller"
+        ],
+        "operationId": "lerTabela",
+        "parameters": [
+          {
+            "name": "contaBancariaId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "tipoArquivo",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "CSV",
+                "EXCEL"
+              ]
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "required": [
+                  "arquivo"
+                ],
+                "type": "object",
+                "properties": {
+                  "contexto": {
+                    "$ref": "#/components/schemas/TenantContext"
+                  },
+                  "arquivo": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/TabelaImportadaResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/importacoes/ofx": {
+      "post": {
+        "tags": [
+          "importacao-controller"
+        ],
+        "operationId": "analisarOfx",
+        "parameters": [
+          {
+            "name": "contaBancariaId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "required": [
+                  "arquivo"
+                ],
+                "type": "object",
+                "properties": {
+                  "contexto": {
+                    "$ref": "#/components/schemas/TenantContext"
+                  },
+                  "arquivo": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TransacaoAnalisadaResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/importacoes/analisar": {
+      "post": {
+        "tags": [
+          "importacao-controller"
+        ],
+        "operationId": "analisar",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalisarImportacaoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TransacaoAnalisadaResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/documentos": {
+      "get": {
+        "tags": [
+          "documento-controller"
+        ],
+        "operationId": "listarProcessamentos",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "PENDENTE",
+                  "PROCESSANDO",
+                  "AGUARDANDO_REVISAO",
+                  "CONFIRMADO",
+                  "ERRO"
+                ]
+              }
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ProcessamentoDocumentoResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "documento-controller"
+        ],
+        "operationId": "anexar_1",
+        "parameters": [
+          {
+            "name": "lancamentoId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "tipo",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "BOLETO",
+                "CUPOM_FISCAL",
+                "NOTA_FISCAL",
+                "COMPROVANTE"
+              ]
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "required": [
+                  "arquivo"
+                ],
+                "type": "object",
+                "properties": {
+                  "contexto": {
+                    "$ref": "#/components/schemas/TenantContext"
+                  },
+                  "arquivo": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentoResponse"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Accepted",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentoParaProcessamentoResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/dispositivos": {
+      "post": {
+        "tags": [
+          "dispositivo-controller"
+        ],
+        "operationId": "registrar",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrarDispositivoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/contatos": {
+      "get": {
+        "tags": [
+          "contato-controller"
+        ],
+        "operationId": "listar_5",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ContatoResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "contato-controller"
+        ],
+        "operationId": "criar_5",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriarContatoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContatoResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/contas-bancarias": {
+      "get": {
+        "tags": [
+          "conta-bancaria-controller"
+        ],
+        "operationId": "listar_6",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ContaBancariaResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "conta-bancaria-controller"
+        ],
+        "operationId": "criar_6",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriarContaBancariaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContaBancariaResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/compras": {
+      "get": {
+        "tags": [
+          "compra-controller"
+        ],
+        "operationId": "listar_7",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CompraResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "compra-controller"
+        ],
+        "operationId": "criar_7",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriarCompraRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompraResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/categorias": {
+      "get": {
+        "tags": [
+          "categoria-controller"
+        ],
+        "operationId": "listar_8",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CategoriaResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "categoria-controller"
+        ],
+        "operationId": "criar_8",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriarCategoriaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoriaResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/cartoes": {
+      "get": {
+        "tags": [
+          "cartao-controller"
+        ],
+        "operationId": "listar_9",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CartaoResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "cartao-controller"
+        ],
+        "operationId": "criar_9",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriarCartaoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CartaoResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/auth/refresh": {
+      "post": {
+        "tags": [
+          "auth-controller"
+        ],
+        "operationId": "refresh",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokensResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/v1/auth/redefinir-senha": {
+      "post": {
+        "tags": [
+          "auth-controller"
+        ],
+        "operationId": "redefinirSenha",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RedefinirSenhaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "security": []
+      }
+    },
+    "/v1/auth/recuperar-senha": {
+      "post": {
+        "tags": [
+          "auth-controller"
+        ],
+        "operationId": "recuperarSenha",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecuperarSenhaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Accepted"
+          }
+        },
+        "security": []
+      }
+    },
+    "/v1/auth/login": {
+      "post": {
+        "tags": [
+          "auth-controller"
+        ],
+        "operationId": "login",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokensResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/v1/auth/cadastro": {
+      "post": {
+        "tags": [
+          "auth-controller"
+        ],
+        "operationId": "cadastrar",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CadastroRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CadastroResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/v1/auth/ativar-convite": {
+      "post": {
+        "tags": [
+          "auth-controller"
+        ],
+        "operationId": "ativarConvite",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AtivarConviteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CadastroResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/v1/ambientes": {
+      "get": {
+        "tags": [
+          "ambiente-controller"
+        ],
+        "operationId": "listar_10",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AmbienteResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "ambiente-controller"
+        ],
+        "operationId": "criar_10",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CriarAmbienteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AmbienteResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/ambientes/{id}/convites": {
+      "post": {
+        "tags": [
+          "convite-controller"
+        ],
+        "operationId": "convidar",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConvidarRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConviteResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/ambientes/{id}/convites/aceitar": {
+      "post": {
+        "tags": [
+          "convite-controller"
+        ],
+        "operationId": "aceitar",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AceitarConviteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/usuarios/me/senha": {
+      "patch": {
+        "tags": [
+          "senha-controller"
+        ],
+        "operationId": "alterarSenha",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AlterarSenhaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/notificacoes/{id}/lida": {
+      "patch": {
+        "tags": [
+          "notificacao-controller"
+        ],
+        "operationId": "marcarComoLida",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/lancamentos/{id}": {
+      "patch": {
+        "tags": [
+          "lancamento-controller"
+        ],
+        "operationId": "atualizar",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AtualizarLancamentoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LancamentoResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/lancamentos/quitacao-em-lote": {
+      "patch": {
+        "tags": [
+          "lancamento-controller"
+        ],
+        "operationId": "quitarEmLote",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuitacaoEmLoteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LancamentoResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/lancamentos-recorrentes/{id}": {
+      "patch": {
+        "tags": [
+          "lancamento-recorrente-controller"
+        ],
+        "operationId": "atualizar_1",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AtualizarLancamentoRecorrenteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LancamentoRecorrenteResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/documentos/{id}/confirmar": {
+      "patch": {
+        "tags": [
+          "documento-controller"
+        ],
+        "operationId": "confirmar_1",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmarProcessamentoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfirmarProcessamentoResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/documentos/{documentoId}": {
+      "patch": {
+        "tags": [
+          "documento-vinculo-controller"
+        ],
+        "operationId": "vincular",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "name": "documentoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VincularDocumentoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentoResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/contatos/{id}": {
+      "patch": {
+        "tags": [
+          "contato-controller"
+        ],
+        "operationId": "atualizar_2",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AtualizarContatoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContatoResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/contas-bancarias/{id}": {
+      "patch": {
+        "tags": [
+          "conta-bancaria-controller"
+        ],
+        "operationId": "atualizar_3",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AtualizarContaBancariaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContaBancariaResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/categorias/{id}": {
+      "patch": {
+        "tags": [
+          "categoria-controller"
+        ],
+        "operationId": "atualizar_4",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AtualizarCategoriaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoriaResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/cartoes/{id}": {
+      "patch": {
+        "tags": [
+          "cartao-controller"
+        ],
+        "operationId": "atualizar_5",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AtualizarCartaoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CartaoResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/cartoes/{id}/faturas/{faturaId}": {
+      "patch": {
+        "tags": [
+          "cartao-controller"
+        ],
+        "operationId": "atualizarFatura",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "faturaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AtualizarFaturaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/FaturaResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/ambientes/{id}/membros/{usuarioId}": {
+      "patch": {
+        "tags": [
+          "membro-controller"
+        ],
+        "operationId": "alterar",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "usuarioId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AlterarMembroRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/vendas/{id}": {
+      "get": {
+        "tags": [
+          "venda-controller"
+        ],
+        "operationId": "obter",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/VendaResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/usuarios/me/exportacao": {
+      "get": {
+        "tags": [
+          "privacidade-controller"
+        ],
+        "operationId": "exportarDados",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExportacaoDadosResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/relatorios/receitas-despesas": {
+      "get": {
+        "tags": [
+          "relatorio-controller"
+        ],
+        "operationId": "receitasEDespesas",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "name": "dataDe",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "dataAte",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/RelatorioReceitasDespesasResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/relatorios/fluxo-caixa-projetado": {
+      "get": {
+        "tags": [
+          "relatorio-controller"
+        ],
+        "operationId": "fluxoCaixaProjetado",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PontoFluxoCaixaProjetadoResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/relatorios/evolucao": {
+      "get": {
+        "tags": [
+          "relatorio-controller"
+        ],
+        "operationId": "evolucao",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PontoEvolucaoMensalResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/relatorios/categorias": {
+      "get": {
+        "tags": [
+          "relatorio-controller"
+        ],
+        "operationId": "categorias",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "name": "dataDe",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "dataAte",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GastoPorCategoriaResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/notificacoes": {
+      "get": {
+        "tags": [
+          "notificacao-controller"
+        ],
+        "operationId": "listar_2",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "name": "lida",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginaNotificacoesResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/lancamentos/{lancamentoId}/documentos": {
+      "get": {
+        "tags": [
+          "documento-vinculo-controller"
+        ],
+        "operationId": "listarDoLancamento",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "name": "lancamentoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DocumentoResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/documentos/{id}": {
+      "get": {
+        "tags": [
+          "documento-controller"
+        ],
+        "operationId": "consultarProcessamento",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProcessamentoDocumentoResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "documento-controller"
+        ],
+        "operationId": "excluir_1",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/dashboard": {
+      "get": {
+        "tags": [
+          "dashboard-controller"
+        ],
+        "operationId": "obter_1",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/contas-bancarias/{id}/movimentacoes": {
+      "get": {
+        "tags": [
+          "conta-bancaria-controller"
+        ],
+        "operationId": "movimentacoes",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "dataDe",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "dataAte",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginaMovimentacoesResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/compras/{id}": {
+      "get": {
+        "tags": [
+          "compra-controller"
+        ],
+        "operationId": "obter_2",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompraResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/cartoes/{id}/faturas": {
+      "get": {
+        "tags": [
+          "cartao-controller"
+        ],
+        "operationId": "faturas",
+        "parameters": [
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FaturaResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/ambientes/{id}/membros": {
+      "get": {
+        "tags": [
+          "membro-controller"
+        ],
+        "operationId": "listar_11",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "contexto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TenantContext"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AmbienteFinanceiroId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MembroResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/usuarios/me": {
+      "delete": {
+        "tags": [
+          "privacidade-controller"
+        ],
+        "operationId": "excluirConta",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "TenantContext": {
+        "type": "object",
+        "properties": {
+          "usuarioId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ambienteFinanceiroId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "perfil": {
+            "type": "string",
+            "enum": [
+              "OWNER",
+              "ADMIN",
+              "MEMBRO",
+              "VISUALIZADOR"
+            ]
+          }
+        }
+      },
+      "EditarMovimentacaoRequest": {
+        "required": [
+          "data",
+          "descricao",
+          "tipo",
+          "valor"
+        ],
+        "type": "object",
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "CREDITO",
+              "DEBITO"
+            ]
+          },
+          "valor": {
+            "type": "number"
+          },
+          "data": {
+            "type": "string",
+            "format": "date"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "categoriaId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "MovimentacaoResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "contaBancariaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "CREDITO",
+              "DEBITO"
+            ]
+          },
+          "valor": {
+            "type": "number"
+          },
+          "data": {
+            "type": "string",
+            "format": "date"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "origem": {
+            "type": "string",
+            "enum": [
+              "LIQUIDACAO",
+              "TRANSFERENCIA",
+              "MANUAL"
+            ]
+          },
+          "categoriaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "lancamentoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "grupoTransferenciaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "criadoEm": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "EditarAmbienteRequest": {
+        "required": [
+          "nome"
+        ],
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string"
+          },
+          "diasAntecedenciaNotificacaoVencimento": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "AmbienteResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "PESSOAL",
+              "FAMILIAR",
+              "PROJETO"
+            ]
+          },
+          "perfil": {
+            "type": "string",
+            "enum": [
+              "OWNER",
+              "ADMIN",
+              "MEMBRO",
+              "VISUALIZADOR"
+            ]
+          },
+          "diasAntecedenciaNotificacaoVencimento": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "CriarVendaRequest": {
+        "required": [
+          "data",
+          "itens"
+        ],
+        "type": "object",
+        "properties": {
+          "contatoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "data": {
+            "type": "string",
+            "format": "date"
+          },
+          "formaPagamento": {
+            "type": "string",
+            "enum": [
+              "DINHEIRO",
+              "DEBITO",
+              "CARTAO_CREDITO",
+              "PIX",
+              "BOLETO",
+              "TRANSFERENCIA"
+            ]
+          },
+          "documentoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "itens": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ItemVendaRequest"
+            }
+          }
+        }
+      },
+      "ItemVendaRequest": {
+        "required": [
+          "produtoNome",
+          "quantidade",
+          "valorUnitario"
+        ],
+        "type": "object",
+        "properties": {
+          "produtoNome": {
+            "type": "string"
+          },
+          "quantidade": {
+            "type": "number"
+          },
+          "valorUnitario": {
+            "type": "number"
+          }
+        }
+      },
+      "VendaItemResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "produtoNome": {
+            "type": "string"
+          },
+          "quantidade": {
+            "type": "number"
+          },
+          "valorUnitario": {
+            "type": "number"
+          },
+          "valorTotal": {
+            "type": "number"
+          }
+        }
+      },
+      "VendaResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "contatoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "data": {
+            "type": "string",
+            "format": "date"
+          },
+          "valorTotal": {
+            "type": "number"
+          },
+          "formaPagamento": {
+            "type": "string",
+            "enum": [
+              "DINHEIRO",
+              "DEBITO",
+              "CARTAO_CREDITO",
+              "PIX",
+              "BOLETO",
+              "TRANSFERENCIA"
+            ]
+          },
+          "documentoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "itens": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VendaItemResponse"
+            }
+          }
+        }
+      },
+      "CriarOrcamentoMetaRequest": {
+        "required": [
+          "tipo"
+        ],
+        "type": "object",
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "ORCAMENTO",
+              "META"
+            ]
+          },
+          "categoriaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "valorLimite": {
+            "type": "number"
+          },
+          "limiarAlertaPercentual": {
+            "type": "number"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "valorAlvo": {
+            "type": "number"
+          },
+          "contaBancariaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "dataInicio": {
+            "type": "string",
+            "format": "date"
+          },
+          "dataFim": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "OrcamentoMetaResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "ORCAMENTO",
+              "META"
+            ]
+          },
+          "categoriaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "valorLimite": {
+            "type": "number"
+          },
+          "valorAlvo": {
+            "type": "number"
+          },
+          "periodo": {
+            "type": "string",
+            "enum": [
+              "MENSAL"
+            ]
+          },
+          "dataInicio": {
+            "type": "string",
+            "format": "date"
+          },
+          "dataFim": {
+            "type": "string",
+            "format": "date"
+          },
+          "contaBancariaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ATIVO",
+              "CONCLUIDO",
+              "CANCELADO"
+            ]
+          },
+          "valorAtual": {
+            "type": "number"
+          },
+          "percentualAtingido": {
+            "type": "number"
+          },
+          "limiarAlertaPercentual": {
+            "type": "number"
+          }
+        }
+      },
+      "CriarMovimentacaoRequest": {
+        "required": [
+          "contaBancariaId",
+          "data",
+          "descricao",
+          "tipo",
+          "valor"
+        ],
+        "type": "object",
+        "properties": {
+          "contaBancariaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "CREDITO",
+              "DEBITO"
+            ]
+          },
+          "valor": {
+            "type": "number"
+          },
+          "data": {
+            "type": "string",
+            "format": "date"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "categoriaId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "CriarTransferenciaRequest": {
+        "required": [
+          "contaBancariaDestinoId",
+          "contaBancariaOrigemId",
+          "data",
+          "descricao",
+          "valor"
+        ],
+        "type": "object",
+        "properties": {
+          "contaBancariaOrigemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "contaBancariaDestinoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "valor": {
+            "type": "number"
+          },
+          "data": {
+            "type": "string",
+            "format": "date"
+          },
+          "descricao": {
+            "type": "string"
+          }
+        }
+      },
+      "TransferenciaResponse": {
+        "type": "object",
+        "properties": {
+          "origem": {
+            "$ref": "#/components/schemas/MovimentacaoResponse"
+          },
+          "destino": {
+            "$ref": "#/components/schemas/MovimentacaoResponse"
+          }
+        }
+      },
+      "CriarLancamentoRequest": {
+        "required": [
+          "dataEmissao",
+          "dataVencimento",
+          "descricao",
+          "tipo",
+          "valor"
+        ],
+        "type": "object",
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "RECEITA",
+              "DESPESA"
+            ]
+          },
+          "valor": {
+            "type": "number"
+          },
+          "dataEmissao": {
+            "type": "string",
+            "format": "date"
+          },
+          "dataVencimento": {
+            "type": "string",
+            "format": "date"
+          },
+          "categoriaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "contatoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "contaBancariaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "formaPagamento": {
+            "type": "string",
+            "enum": [
+              "DINHEIRO",
+              "DEBITO",
+              "CARTAO_CREDITO",
+              "PIX",
+              "BOLETO",
+              "TRANSFERENCIA"
+            ]
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "observacao": {
+            "type": "string"
+          },
+          "linhaDigitavel": {
+            "type": "string"
+          }
+        }
+      },
+      "LancamentoResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "RECEITA",
+              "DESPESA"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDENTE",
+              "PAGO",
+              "RECEBIDO",
+              "CANCELADO",
+              "ATRASADO"
+            ]
+          },
+          "valor": {
+            "type": "number"
+          },
+          "dataEmissao": {
+            "type": "string",
+            "format": "date"
+          },
+          "dataVencimento": {
+            "type": "string",
+            "format": "date"
+          },
+          "dataPagamento": {
+            "type": "string",
+            "format": "date"
+          },
+          "categoriaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "contatoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "contaBancariaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "formaPagamento": {
+            "type": "string",
+            "enum": [
+              "DINHEIRO",
+              "DEBITO",
+              "CARTAO_CREDITO",
+              "PIX",
+              "BOLETO",
+              "TRANSFERENCIA"
+            ]
+          },
+          "origem": {
+            "type": "string",
+            "enum": [
+              "MANUAL",
+              "COMPRA",
+              "VENDA",
+              "RECORRENCIA",
+              "IMPORTACAO",
+              "DOCUMENTO",
+              "FATURA"
+            ]
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "observacao": {
+            "type": "string"
+          },
+          "linhaDigitavel": {
+            "type": "string"
+          }
+        }
+      },
+      "CriarLancamentoRecorrenteRequest": {
+        "required": [
+          "dataInicio",
+          "descricao",
+          "frequencia",
+          "tipo",
+          "valor"
+        ],
+        "type": "object",
+        "properties": {
+          "descricao": {
+            "type": "string"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "RECEITA",
+              "DESPESA"
+            ]
+          },
+          "valor": {
+            "type": "number"
+          },
+          "categoriaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "contaBancariaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "frequencia": {
+            "type": "string",
+            "enum": [
+              "DIARIA",
+              "SEMANAL",
+              "MENSAL",
+              "ANUAL"
+            ]
+          },
+          "diaReferencia": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "dataInicio": {
+            "type": "string",
+            "format": "date"
+          },
+          "dataFim": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "LancamentoRecorrenteResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "RECEITA",
+              "DESPESA"
+            ]
+          },
+          "valor": {
+            "type": "number"
+          },
+          "categoriaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "contaBancariaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "frequencia": {
+            "type": "string",
+            "enum": [
+              "DIARIA",
+              "SEMANAL",
+              "MENSAL",
+              "ANUAL"
+            ]
+          },
+          "diaReferencia": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "dataInicio": {
+            "type": "string",
+            "format": "date"
+          },
+          "dataFim": {
+            "type": "string",
+            "format": "date"
+          },
+          "ativo": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ConfirmarImportacaoRequest": {
+        "required": [
+          "contaBancariaId",
+          "transacoes"
+        ],
+        "type": "object",
+        "properties": {
+          "contaBancariaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "transacoes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TransacaoConfirmadaRequest"
+            }
+          }
+        }
+      },
+      "TransacaoConfirmadaRequest": {
+        "required": [
+          "data",
+          "descricao",
+          "identificadorExterno",
+          "valor"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "string",
+            "format": "date"
+          },
+          "valor": {
+            "type": "number"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "categoriaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "identificadorExterno": {
+            "type": "string"
+          }
+        }
+      },
+      "TabelaImportadaResponse": {
+        "type": "object",
+        "properties": {
+          "cabecalho": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "linhas": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "TransacaoAnalisadaResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "string",
+            "format": "date"
+          },
+          "valor": {
+            "type": "number"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "identificadorExterno": {
+            "type": "string"
+          },
+          "duplicada": {
+            "type": "boolean"
+          },
+          "lancamentoDuplicadoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "categoriaSugeridaId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "AnalisarImportacaoRequest": {
+        "required": [
+          "contaBancariaId",
+          "transacoes"
+        ],
+        "type": "object",
+        "properties": {
+          "contaBancariaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "transacoes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TransacaoImportadaRequest"
+            }
+          }
+        }
+      },
+      "TransacaoImportadaRequest": {
+        "required": [
+          "data",
+          "descricao",
+          "valor"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "string",
+            "format": "date"
+          },
+          "valor": {
+            "type": "number"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "identificadorExterno": {
+            "type": "string"
+          }
+        }
+      },
+      "DocumentoResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "BOLETO",
+              "CUPOM_FISCAL",
+              "NOTA_FISCAL",
+              "COMPROVANTE"
+            ]
+          },
+          "nomeArquivo": {
+            "type": "string"
+          },
+          "tamanhoBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "mimeType": {
+            "type": "string"
+          },
+          "urlAssinada": {
+            "type": "string"
+          },
+          "criadoEm": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lancamentoId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "DocumentoParaProcessamentoResponse": {
+        "type": "object",
+        "properties": {
+          "documentoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "processamentoDocumentoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "BOLETO",
+              "CUPOM_FISCAL",
+              "NOTA_FISCAL",
+              "COMPROVANTE"
+            ]
+          },
+          "nomeArquivo": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDENTE",
+              "PROCESSANDO",
+              "AGUARDANDO_REVISAO",
+              "CONFIRMADO",
+              "ERRO"
+            ]
+          }
+        }
+      },
+      "RegistrarDispositivoRequest": {
+        "required": [
+          "plataforma",
+          "token"
+        ],
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "plataforma": {
+            "type": "string",
+            "enum": [
+              "ANDROID",
+              "IOS"
+            ]
+          }
+        }
+      },
+      "CriarContatoRequest": {
+        "required": [
+          "nome",
+          "tipo"
+        ],
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "CLIENTE",
+              "FORNECEDOR",
+              "AMBOS"
+            ]
+          },
+          "documento": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "telefone": {
+            "type": "string"
+          }
+        }
+      },
+      "ContatoResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "CLIENTE",
+              "FORNECEDOR",
+              "AMBOS"
+            ]
+          },
+          "documento": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "telefone": {
+            "type": "string"
+          },
+          "ativo": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CriarContaBancariaRequest": {
+        "required": [
+          "nome",
+          "tipo"
+        ],
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "CORRENTE",
+              "POUPANCA",
+              "DINHEIRO",
+              "CARTEIRA_DIGITAL",
+              "INVESTIMENTO"
+            ]
+          },
+          "saldoInicial": {
+            "type": "number"
+          }
+        }
+      },
+      "ContaBancariaResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "CORRENTE",
+              "POUPANCA",
+              "DINHEIRO",
+              "CARTEIRA_DIGITAL",
+              "INVESTIMENTO"
+            ]
+          },
+          "saldoInicial": {
+            "type": "number"
+          },
+          "saldoAtual": {
+            "type": "number"
+          },
+          "moeda": {
+            "type": "string"
+          },
+          "ativa": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CriarCompraRequest": {
+        "required": [
+          "data",
+          "itens"
+        ],
+        "type": "object",
+        "properties": {
+          "contatoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "data": {
+            "type": "string",
+            "format": "date"
+          },
+          "formaPagamento": {
+            "type": "string",
+            "enum": [
+              "DINHEIRO",
+              "DEBITO",
+              "CARTAO_CREDITO",
+              "PIX",
+              "BOLETO",
+              "TRANSFERENCIA"
+            ]
+          },
+          "cartaoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "parcelas": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "documentoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "itens": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ItemCompraRequest"
+            }
+          }
+        }
+      },
+      "ItemCompraRequest": {
+        "required": [
+          "produtoNome",
+          "quantidade",
+          "valorUnitario"
+        ],
+        "type": "object",
+        "properties": {
+          "produtoNome": {
+            "type": "string"
+          },
+          "quantidade": {
+            "type": "number"
+          },
+          "valorUnitario": {
+            "type": "number"
+          }
+        }
+      },
+      "CompraItemResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "produtoNome": {
+            "type": "string"
+          },
+          "quantidade": {
+            "type": "number"
+          },
+          "valorUnitario": {
+            "type": "number"
+          },
+          "valorTotal": {
+            "type": "number"
+          }
+        }
+      },
+      "CompraResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "contatoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "data": {
+            "type": "string",
+            "format": "date"
+          },
+          "valorTotal": {
+            "type": "number"
+          },
+          "formaPagamento": {
+            "type": "string",
+            "enum": [
+              "DINHEIRO",
+              "DEBITO",
+              "CARTAO_CREDITO",
+              "PIX",
+              "BOLETO",
+              "TRANSFERENCIA"
+            ]
+          },
+          "cartaoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "parcelas": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "documentoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "itens": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompraItemResponse"
+            }
+          }
+        }
+      },
+      "CriarCategoriaRequest": {
+        "required": [
+          "nome",
+          "tipo"
+        ],
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "RECEITA",
+              "DESPESA",
+              "AMBOS"
+            ]
+          },
+          "categoriaPaiId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "CategoriaResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "RECEITA",
+              "DESPESA",
+              "AMBOS"
+            ]
+          },
+          "categoriaPaiId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ativa": {
+            "type": "boolean"
+          },
+          "subcategorias": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CategoriaResponse"
+            }
+          }
+        }
+      },
+      "CriarCartaoRequest": {
+        "required": [
+          "diaFechamento",
+          "diaVencimento",
+          "limite",
+          "nome"
+        ],
+        "type": "object",
+        "properties": {
+          "contaBancariaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "limite": {
+            "type": "number"
+          },
+          "diaFechamento": {
+            "maximum": 31,
+            "minimum": 1,
+            "type": "integer",
+            "format": "int32"
+          },
+          "diaVencimento": {
+            "maximum": 31,
+            "minimum": 1,
+            "type": "integer",
+            "format": "int32"
+          },
+          "taxaJurosRotativoMensal": {
+            "type": "number"
+          }
+        }
+      },
+      "CartaoResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "contaBancariaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "limite": {
+            "type": "number"
+          },
+          "diaFechamento": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "diaVencimento": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "ativo": {
+            "type": "boolean"
+          },
+          "taxaJurosRotativoMensal": {
+            "type": "number"
+          }
+        }
+      },
+      "RefreshRequest": {
+        "required": [
+          "refreshToken"
+        ],
+        "type": "object",
+        "properties": {
+          "refreshToken": {
+            "type": "string"
+          }
+        }
+      },
+      "TokensResponse": {
+        "type": "object",
+        "properties": {
+          "accessToken": {
+            "type": "string"
+          },
+          "refreshToken": {
+            "type": "string"
+          },
+          "nome": {
+            "type": "string"
+          }
+        }
+      },
+      "RedefinirSenhaRequest": {
+        "required": [
+          "novaSenha",
+          "token"
+        ],
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "novaSenha": {
+            "maxLength": 100,
+            "minLength": 8,
+            "type": "string"
+          }
+        }
+      },
+      "RecuperarSenhaRequest": {
+        "required": [
+          "email"
+        ],
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          }
+        }
+      },
+      "LoginRequest": {
+        "required": [
+          "email",
+          "senha"
+        ],
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "senha": {
+            "type": "string"
+          }
+        }
+      },
+      "CadastroRequest": {
+        "required": [
+          "email",
+          "nome",
+          "senha"
+        ],
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "senha": {
+            "maxLength": 100,
+            "minLength": 8,
+            "type": "string"
+          }
+        }
+      },
+      "CadastroResponse": {
+        "type": "object",
+        "properties": {
+          "accessToken": {
+            "type": "string"
+          },
+          "refreshToken": {
+            "type": "string"
+          },
+          "ambienteFinanceiroId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nome": {
+            "type": "string"
+          }
+        }
+      },
+      "AtivarConviteRequest": {
+        "required": [
+          "nome",
+          "senha",
+          "token"
+        ],
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "senha": {
+            "maxLength": 100,
+            "minLength": 8,
+            "type": "string"
+          }
+        }
+      },
+      "CriarAmbienteRequest": {
+        "required": [
+          "nome",
+          "tipo"
+        ],
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "PESSOAL",
+              "FAMILIAR",
+              "PROJETO"
+            ]
+          },
+          "diasAntecedenciaNotificacaoVencimento": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ConvidarRequest": {
+        "required": [
+          "email",
+          "perfil"
+        ],
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "perfil": {
+            "type": "string",
+            "enum": [
+              "OWNER",
+              "ADMIN",
+              "MEMBRO",
+              "VISUALIZADOR"
+            ]
+          }
+        }
+      },
+      "ConviteResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "email": {
+            "type": "string"
+          },
+          "perfil": {
+            "type": "string",
+            "enum": [
+              "OWNER",
+              "ADMIN",
+              "MEMBRO",
+              "VISUALIZADOR"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDENTE",
+              "ACEITO"
+            ]
+          },
+          "expiraEm": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "token": {
+            "type": "string"
+          }
+        }
+      },
+      "AceitarConviteRequest": {
+        "required": [
+          "token"
+        ],
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          }
+        }
+      },
+      "AlterarSenhaRequest": {
+        "required": [
+          "novaSenha",
+          "senhaAtual"
+        ],
+        "type": "object",
+        "properties": {
+          "senhaAtual": {
+            "type": "string"
+          },
+          "novaSenha": {
+            "maxLength": 100,
+            "minLength": 8,
+            "type": "string"
+          }
+        }
+      },
+      "AtualizarLancamentoRequest": {
+        "required": [
+          "acao"
+        ],
+        "type": "object",
+        "properties": {
+          "acao": {
+            "type": "string",
+            "enum": [
+              "EDITAR",
+              "CONFIRMAR_PAGAMENTO",
+              "CONFIRMAR_RECEBIMENTO",
+              "CANCELAR",
+              "REABRIR"
+            ]
+          },
+          "valor": {
+            "type": "number"
+          },
+          "dataEmissao": {
+            "type": "string",
+            "format": "date"
+          },
+          "dataVencimento": {
+            "type": "string",
+            "format": "date"
+          },
+          "categoriaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "contatoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "contaBancariaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "formaPagamento": {
+            "type": "string",
+            "enum": [
+              "DINHEIRO",
+              "DEBITO",
+              "CARTAO_CREDITO",
+              "PIX",
+              "BOLETO",
+              "TRANSFERENCIA"
+            ]
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "observacao": {
+            "type": "string"
+          },
+          "linhaDigitavel": {
+            "type": "string"
+          },
+          "dataPagamento": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "QuitacaoEmLoteRequest": {
+        "required": [
+          "dataPagamento",
+          "ids"
+        ],
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "dataPagamento": {
+            "type": "string",
+            "format": "date"
+          },
+          "contaBancariaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "formaPagamento": {
+            "type": "string",
+            "enum": [
+              "DINHEIRO",
+              "DEBITO",
+              "CARTAO_CREDITO",
+              "PIX",
+              "BOLETO",
+              "TRANSFERENCIA"
+            ]
+          }
+        }
+      },
+      "AtualizarLancamentoRecorrenteRequest": {
+        "required": [
+          "acao"
+        ],
+        "type": "object",
+        "properties": {
+          "acao": {
+            "type": "string",
+            "enum": [
+              "EDITAR",
+              "DESATIVAR",
+              "REATIVAR"
+            ]
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "valor": {
+            "type": "number"
+          },
+          "categoriaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "contaBancariaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "frequencia": {
+            "type": "string",
+            "enum": [
+              "DIARIA",
+              "SEMANAL",
+              "MENSAL",
+              "ANUAL"
+            ]
+          },
+          "diaReferencia": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "dataInicio": {
+            "type": "string",
+            "format": "date"
+          },
+          "dataFim": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "ConfirmarProcessamentoRequest": {
+        "required": [
+          "dataEmissao",
+          "dataVencimento",
+          "descricao",
+          "tipo",
+          "valor"
+        ],
+        "type": "object",
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "RECEITA",
+              "DESPESA"
+            ]
+          },
+          "valor": {
+            "type": "number"
+          },
+          "dataEmissao": {
+            "type": "string",
+            "format": "date"
+          },
+          "dataVencimento": {
+            "type": "string",
+            "format": "date"
+          },
+          "categoriaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "contatoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "contaBancariaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "formaPagamento": {
+            "type": "string",
+            "enum": [
+              "DINHEIRO",
+              "DEBITO",
+              "CARTAO_CREDITO",
+              "PIX",
+              "BOLETO",
+              "TRANSFERENCIA"
+            ]
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "observacao": {
+            "type": "string"
+          },
+          "linhaDigitavel": {
+            "type": "string"
+          }
+        }
+      },
+      "ConfirmarProcessamentoResponse": {
+        "type": "object",
+        "properties": {
+          "processamentoDocumentoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDENTE",
+              "PROCESSANDO",
+              "AGUARDANDO_REVISAO",
+              "CONFIRMADO",
+              "ERRO"
+            ]
+          },
+          "lancamento": {
+            "$ref": "#/components/schemas/LancamentoResponse"
+          }
+        }
+      },
+      "VincularDocumentoRequest": {
+        "type": "object",
+        "properties": {
+          "lancamentoId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "AtualizarContatoRequest": {
+        "required": [
+          "acao"
+        ],
+        "type": "object",
+        "properties": {
+          "acao": {
+            "type": "string",
+            "enum": [
+              "EDITAR",
+              "ATIVAR",
+              "DESATIVAR"
+            ]
+          },
+          "nome": {
+            "type": "string"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "CLIENTE",
+              "FORNECEDOR",
+              "AMBOS"
+            ]
+          },
+          "documento": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "telefone": {
+            "type": "string"
+          }
+        }
+      },
+      "AtualizarContaBancariaRequest": {
+        "required": [
+          "acao"
+        ],
+        "type": "object",
+        "properties": {
+          "acao": {
+            "type": "string",
+            "enum": [
+              "EDITAR",
+              "ATIVAR",
+              "DESATIVAR"
+            ]
+          },
+          "nome": {
+            "type": "string"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "CORRENTE",
+              "POUPANCA",
+              "DINHEIRO",
+              "CARTEIRA_DIGITAL",
+              "INVESTIMENTO"
+            ]
+          }
+        }
+      },
+      "AtualizarCategoriaRequest": {
+        "required": [
+          "acao"
+        ],
+        "type": "object",
+        "properties": {
+          "acao": {
+            "type": "string",
+            "enum": [
+              "EDITAR",
+              "ATIVAR",
+              "DESATIVAR"
+            ]
+          },
+          "nome": {
+            "type": "string"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "RECEITA",
+              "DESPESA",
+              "AMBOS"
+            ]
+          },
+          "categoriaPaiId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "AtualizarCartaoRequest": {
+        "required": [
+          "acao"
+        ],
+        "type": "object",
+        "properties": {
+          "acao": {
+            "type": "string",
+            "enum": [
+              "EDITAR",
+              "ATIVAR",
+              "DESATIVAR"
+            ]
+          },
+          "contaBancariaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "limite": {
+            "type": "number"
+          },
+          "diaFechamento": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "diaVencimento": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "taxaJurosRotativoMensal": {
+            "type": "number"
+          }
+        }
+      },
+      "AtualizarFaturaRequest": {
+        "required": [
+          "acao"
+        ],
+        "type": "object",
+        "properties": {
+          "acao": {
+            "type": "string",
+            "enum": [
+              "PAGAR",
+              "PARCELAR"
+            ]
+          },
+          "valor": {
+            "type": "number"
+          },
+          "dataPagamento": {
+            "type": "string",
+            "format": "date"
+          },
+          "numeroParcelas": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "FaturaResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "cartaoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "competencia": {
+            "type": "string",
+            "format": "date"
+          },
+          "dataFechamento": {
+            "type": "string",
+            "format": "date"
+          },
+          "dataVencimento": {
+            "type": "string",
+            "format": "date"
+          },
+          "valorTotal": {
+            "type": "number"
+          },
+          "valorPago": {
+            "type": "number"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ABERTA",
+              "FECHADA",
+              "PAGA",
+              "PAGA_PARCIAL",
+              "ATRASADA"
+            ]
+          }
+        }
+      },
+      "AlterarMembroRequest": {
+        "required": [
+          "acao"
+        ],
+        "type": "object",
+        "properties": {
+          "acao": {
+            "type": "string",
+            "enum": [
+              "ALTERAR_PERFIL",
+              "REMOVER"
+            ]
+          },
+          "perfil": {
+            "type": "string",
+            "enum": [
+              "OWNER",
+              "ADMIN",
+              "MEMBRO",
+              "VISUALIZADOR"
+            ]
+          }
+        }
+      },
+      "AmbienteExportadoResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "PESSOAL",
+              "FAMILIAR",
+              "PROJETO"
+            ]
+          },
+          "contasBancarias": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContaBancariaResponse"
+            }
+          },
+          "categorias": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CategoriaResponse"
+            }
+          },
+          "contatos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContatoResponse"
+            }
+          },
+          "lancamentos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LancamentoResponse"
+            }
+          },
+          "lancamentosRecorrentes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LancamentoRecorrenteResponse"
+            }
+          },
+          "movimentacoes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MovimentacaoResponse"
+            }
+          },
+          "orcamentosMetas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrcamentoMetaResponse"
+            }
+          }
+        }
+      },
+      "ExportacaoDadosResponse": {
+        "type": "object",
+        "properties": {
+          "usuario": {
+            "$ref": "#/components/schemas/UsuarioExportadoResponse"
+          },
+          "ambientes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AmbienteExportadoResponse"
+            }
+          }
+        }
+      },
+      "UsuarioExportadoResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "criadoEm": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "RelatorioReceitasDespesasResponse": {
+        "type": "object",
+        "properties": {
+          "inicioPeriodo": {
+            "type": "string",
+            "format": "date"
+          },
+          "fimPeriodo": {
+            "type": "string",
+            "format": "date"
+          },
+          "receitas": {
+            "type": "number"
+          },
+          "despesas": {
+            "type": "number"
+          },
+          "resultado": {
+            "type": "number"
+          }
+        }
+      },
+      "PontoFluxoCaixaProjetadoResponse": {
+        "type": "object",
+        "properties": {
+          "mes": {
+            "type": "object",
+            "properties": {
+              "year": {
+                "type": "integer",
+                "format": "int32"
+              },
+              "month": {
+                "type": "string",
+                "enum": [
+                  "JANUARY",
+                  "FEBRUARY",
+                  "MARCH",
+                  "APRIL",
+                  "MAY",
+                  "JUNE",
+                  "JULY",
+                  "AUGUST",
+                  "SEPTEMBER",
+                  "OCTOBER",
+                  "NOVEMBER",
+                  "DECEMBER"
+                ]
+              },
+              "monthValue": {
+                "type": "integer",
+                "format": "int32"
+              },
+              "leapYear": {
+                "type": "boolean"
+              }
+            }
+          },
+          "receitasProjetadas": {
+            "type": "number"
+          },
+          "despesasProjetadas": {
+            "type": "number"
+          },
+          "resultadoProjetado": {
+            "type": "number"
+          }
+        }
+      },
+      "PontoEvolucaoMensalResponse": {
+        "type": "object",
+        "properties": {
+          "mes": {
+            "type": "object",
+            "properties": {
+              "year": {
+                "type": "integer",
+                "format": "int32"
+              },
+              "month": {
+                "type": "string",
+                "enum": [
+                  "JANUARY",
+                  "FEBRUARY",
+                  "MARCH",
+                  "APRIL",
+                  "MAY",
+                  "JUNE",
+                  "JULY",
+                  "AUGUST",
+                  "SEPTEMBER",
+                  "OCTOBER",
+                  "NOVEMBER",
+                  "DECEMBER"
+                ]
+              },
+              "monthValue": {
+                "type": "integer",
+                "format": "int32"
+              },
+              "leapYear": {
+                "type": "boolean"
+              }
+            }
+          },
+          "saldo": {
+            "type": "number"
+          },
+          "receitas": {
+            "type": "number"
+          },
+          "despesas": {
+            "type": "number"
+          }
+        }
+      },
+      "GastoPorCategoriaResponse": {
+        "type": "object",
+        "properties": {
+          "categoriaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "categoriaNome": {
+            "type": "string"
+          },
+          "valor": {
+            "type": "number"
+          }
+        }
+      },
+      "NotificacaoResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "VENCIMENTO_CONTA",
+              "ORCAMENTO_LIMITE",
+              "FATURA_VENCIMENTO",
+              "FALHA_PROCESSAMENTO",
+              "DOCUMENTO_AGUARDANDO_REVISAO",
+              "OUTRO"
+            ]
+          },
+          "titulo": {
+            "type": "string"
+          },
+          "mensagem": {
+            "type": "string"
+          },
+          "referenciaTipo": {
+            "type": "string"
+          },
+          "referenciaId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "canal": {
+            "type": "string",
+            "enum": [
+              "PUSH",
+              "EMAIL",
+              "IN_APP"
+            ]
+          },
+          "lida": {
+            "type": "boolean"
+          },
+          "enviadaEm": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "criadoEm": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "PaginaNotificacoesResponse": {
+        "type": "object",
+        "properties": {
+          "itens": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NotificacaoResponse"
+            }
+          },
+          "proximoCursor": {
+            "type": "string"
+          }
+        }
+      },
+      "PaginaLancamentosResponse": {
+        "type": "object",
+        "properties": {
+          "itens": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LancamentoResponse"
+            }
+          },
+          "proximoCursor": {
+            "type": "string"
+          }
+        }
+      },
+      "JsonNode": {
+        "type": "object"
+      },
+      "ProcessamentoDocumentoResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "documentoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "BOLETO",
+              "CUPOM_FISCAL",
+              "NOTA_FISCAL",
+              "COMPROVANTE"
+            ]
+          },
+          "nomeArquivo": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDENTE",
+              "PROCESSANDO",
+              "AGUARDANDO_REVISAO",
+              "CONFIRMADO",
+              "ERRO"
+            ]
+          },
+          "dadosExtraidos": {
+            "$ref": "#/components/schemas/JsonNode"
+          },
+          "erroMensagem": {
+            "type": "string"
+          },
+          "tentativas": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "lancamentoGeradoId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "DashboardResponse": {
+        "type": "object",
+        "properties": {
+          "saldoTotal": {
+            "type": "number"
+          },
+          "receitasDoPeriodo": {
+            "type": "number"
+          },
+          "despesasDoPeriodo": {
+            "type": "number"
+          },
+          "resultadoDoPeriodo": {
+            "type": "number"
+          },
+          "vencimentos": {
+            "$ref": "#/components/schemas/ResumoVencimentosResponse"
+          },
+          "orcamentos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrcamentoMetaResponse"
+            }
+          },
+          "despesasPorCategoria": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GastoPorCategoriaResponse"
+            }
+          },
+          "inicioPeriodo": {
+            "type": "string",
+            "format": "date"
+          },
+          "fimPeriodo": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "ResumoVencimentosResponse": {
+        "type": "object",
+        "properties": {
+          "quantidadeContasAPagar": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "valorContasAPagar": {
+            "type": "number"
+          },
+          "quantidadeContasAReceber": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "valorContasAReceber": {
+            "type": "number"
+          }
+        }
+      },
+      "PaginaMovimentacoesResponse": {
+        "type": "object",
+        "properties": {
+          "itens": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MovimentacaoResponse"
+            }
+          },
+          "proximoCursor": {
+            "type": "string"
+          }
+        }
+      },
+      "MembroResponse": {
+        "type": "object",
+        "properties": {
+          "usuarioId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "perfil": {
+            "type": "string",
+            "enum": [
+              "OWNER",
+              "ADMIN",
+              "MEMBRO",
+              "VISUALIZADOR"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ATIVO",
+              "REMOVIDO"
+            ]
+          }
+        }
+      }
+    },
+    "parameters": {
+      "AmbienteFinanceiroId": {
+        "name": "X-Ambiente-Financeiro-Id",
+        "in": "header",
+        "description": "Ambiente Financeiro (tenant) ativo na requisição.",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}
